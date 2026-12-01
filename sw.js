@@ -1,4 +1,4 @@
-const CACHE = "core-lift-shell-v6";
+const CACHE = "core-lift-shell-v8";
 const SHELL = ["./", "./index.html", "./lens.css", "./passive.mjs", "./manual.html", "./lift.mjs", "./session.mjs", "./movements.mjs", "./library.mjs", "./library-art.mjs", "./anatomy.mjs", "./muscle-map.mjs", "./lookup.mjs", "./reference.mjs", "./simulation.html"];
 const urls = new Set(SHELL.map((path) => new URL(path, self.registration.scope).href));
 

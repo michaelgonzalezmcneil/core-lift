@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Add Core Lift to Meta Ray-Ban Display. See exercise positions and the muscles each lift works.">
+  <title>Install Core Lift</title>
+  <link rel="stylesheet" href="./install.css">
+  <script type="module" src="./install.mjs"></script>
+</head>
+<body>
+  <main>
+    <p class="device">Meta Ray-Ban Display</p>
+    <h1>Install Core Lift</h1>
+    <p class="intro">See a lift’s positions and the muscles it works, right in the lens.</p>
+
+    <a class="install" href="fb-viewapp://web_app_deep_link?appName=Core%20Lift&amp;appUrl=https%3A%2F%2Fmichaelgonzalezmcneil.github.io%2Fcore-lift%2F">Add in Meta AI</a>
+    <p class="step">On your paired phone, enable Developer Mode in Meta AI, then tap Add.</p>
+
+    <details>
+      <summary>How do I enable Developer Mode?</summary>
+      <p>In Meta AI, go to <strong>Settings → App Info</strong>. Tap the app version five times, then enable Developer Mode.</p>
+    </details>
+    <details>
+      <summary>Meta AI didn’t open</summary>
+      <p>In the paired glasses’ settings, go to <strong>App connections → Add a Web App</strong>. Name it <strong>Core Lift</strong> and paste this URL.</p>
+      <label for="app-url">Core Lift app URL</label>
+      <div class="copy-row">
+        <input id="app-url" type="url" readonly value="https://michaelgonzalezmcneil.github.io/core-lift/">
+        <button id="copy-url" type="button" hidden>Copy</button>
+      </div>
+      <p id="copy-status" role="status" hidden></p>
+    </details>
+
+    <section class="qr" aria-label="Install from another screen">
+      <a href="./Core-Lift-Install.png" download="Core-Lift-Install.png">
+        <img src="./Core-Lift-Install.png" width="116" height="116" alt="QR code to download or scan with your paired phone">
+      </a>
+      <div>
+        <p>On another screen? Scan this code with your paired phone.</p>
+        <a href="./Core-Lift-Install.png" download="Core-Lift-Install.png">Download QR</a>
+        <a href="./?movement=bench%20press">Preview a lift</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -7,7 +7,7 @@ import { findMovement } from "./lookup.mjs";
 const app = document.querySelector("#app");
 app.classList.add("reference");
 
-function showMovement(entry) {
+function showMovement(entry, showVoiceHint = false) {
   const groups = muscleGroups[entry.name];
   const labels = groups.map((group) => muscleLabels[group]).join(" · ");
   app.innerHTML = `<header><span class="brand">CORE</span><span>${entry.split}</span></header>
@@ -19,14 +19,10 @@ function showMovement(entry) {
       <p class="muscle-label">${labels}</p>
       <canvas class="anatomy" width="380" height="188" role="img" aria-label="Front and back anatomy highlighting ${labels}"></canvas>
       <div class="anatomy-views" aria-hidden="true"><span>Front</span><span>Back</span></div>
-    </section>`;
+    </section>
+    ${showVoiceHint ? '<p class="voice-hint">Try “Hey Meta, show Romanian deadlift.”</p>' : ""}`;
   drawMovement(app.querySelector(".reference-poses"));
   drawAnatomy(app.querySelector(".anatomy"), groups);
-}
-
-function showPrompt() {
-  app.innerHTML = `<header><span class="brand">CORE</span></header>
-    <h1>Movement reference</h1><p class="context">Try “Hey Meta, show Romanian deadlift.”</p>`;
 }
 
 const tool = {
@@ -49,8 +45,7 @@ const tool = {
 };
 
 const initial = findMovement(new URLSearchParams(location.search).get("movement"));
-if (initial) showMovement(initial);
-else showPrompt();
+showMovement(initial ?? findMovement("bench press"), !initial);
 
 try {
   const context = document.modelContext;

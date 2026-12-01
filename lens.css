@@ -121,6 +121,13 @@ ol { margin: 0; padding-left: 1.4em; }
 .reference h1 { font-size: clamp(26px, 7vw, 42px); }
 .reference-poses { width: min(100%, 420px); }
 .reference .movement-cue { font-size: clamp(15px, 3.5vw, 20px); }
+.voice-hint {
+  color: #fff;
+  font-size: clamp(14px, 3.2vw, 19px);
+  margin-top: 6px;
+  text-align: center;
+}
+
 .muscle-panel { border-top: 1px solid #68756e; padding-top: 10px; }
 .muscle-label { color: #d4ff75; font-size: clamp(17px, 4vw, 24px); font-weight: 750; }
 .anatomy { display: block; width: min(100%, 380px); height: auto; margin: auto; }
