@@ -1,0 +1,127 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #000;
+  color: #fff;
+  --accent: #fff;
+  --muted: #d4d4d4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  min-height: 100svh;
+  max-width: 600px;
+  margin: auto;
+  padding: clamp(16px, 8vw, 48px);
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+header { display: flex; justify-content: space-between; gap: 8px; }
+.brand { color: var(--accent); font-weight: 850; letter-spacing: .12em; }
+header, .context { font-size: clamp(15px, 3.7vw, 22px); color: var(--muted); }
+h1, p { margin: 0; }
+h1 { font-size: clamp(28px, 7.8vw, 48px); line-height: 1.05; }
+.metric { font-size: clamp(36px, 14.7vw, 88px); font-weight: 780; line-height: 1; font-variant-numeric: tabular-nums; }
+.timer { color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 5px; }
+button {
+  flex: 1 1 auto;
+  background: #000;
+  border: 2px solid #999;
+  border-radius: 12px;
+  color: #fff;
+  min-height: 54px;
+  padding: 8px 13px;
+  font: 700 clamp(16px, 3.8vw, 23px) system-ui, sans-serif;
+}
+.primary { border-color: var(--accent); color: var(--accent); }
+button:focus { background: #fff; color: #000; border-color: #fff; outline: 2px solid #fff; outline-offset: 3px; }
+button:disabled { color: #89918c; border-color: #5d645f; }
+.rows { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 9px; align-items: center; }
+.row output { text-align: center; font-size: clamp(16px, 4vw, 24px); font-variant-numeric: tabular-nums; }
+ol { margin: 0; padding-left: 1.4em; }
+#storage-warning { color: #ffce87; max-width: 600px; margin: auto; padding: 12px; }
+@media (max-height: 420px) {
+  main { align-content: start; padding: 14px; gap: 7px; }
+  h1 { font-size: 28px; }
+  .metric { font-size: 40px; }
+}
+.movement { display: block; width: min(100%, 390px); height: auto; justify-self: center; }
+
+.library-list { display: grid; gap: 8px; }
+.library-list button { text-align: left; }
+.movement-cue { font-size: clamp(16px, 4vw, 24px); line-height: 1.3; }
+
+/* The glasses use black as the additive display's unlit background. */
+.lens-view #app,
+.preview-view #app {
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  text-align: center;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.glance-value {
+  font-size: clamp(32px, 8vw, 48px);
+  line-height: 1;
+  font-weight: 650;
+}
+
+.glance-label {
+  font-size: clamp(16px, 3.4vw, 20px);
+  line-height: 1.3;
+}
+
+.preview-view {
+  background: #111;
+}
+
+.gym-scene {
+  position: relative;
+  min-height: calc(100svh - 52px);
+  background: #333 url("./gym-view.jpg") center / cover no-repeat;
+}
+
+.preview-view #app {
+  position: absolute;
+  top: 44%;
+  left: 64%;
+  transform: translate(-50%, -50%);
+  min-height: 0;
+  width: min(34vw, 300px);
+}
+
+.preview-view .glance-value {
+  font-size: clamp(22px, 3.3vw, 48px);
+}
+
+.preview-view .glance-label {
+  font-size: clamp(12px, 1.45vw, 20px);
+}
+
+.preview-caption {
+  min-height: 52px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 20px;
+  color: #d4d4d4;
+  font-size: 14px;
+}
+
+.preview-caption a { color: inherit; }
+
+.reference { gap: 8px; padding-block: 20px; }
+.reference h1 { font-size: clamp(26px, 7vw, 42px); }
+.reference-poses { width: min(100%, 420px); }
+.reference .movement-cue { font-size: clamp(15px, 3.5vw, 20px); }
+.muscle-panel { border-top: 1px solid #68756e; padding-top: 10px; }
+.muscle-label { color: #d4ff75; font-size: clamp(17px, 4vw, 24px); font-weight: 750; }
+.anatomy { display: block; width: min(100%, 380px); height: auto; margin: auto; }
+.anatomy-views { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 380px); margin: auto; text-align: center; color: var(--muted); }
